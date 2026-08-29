@@ -33,6 +33,27 @@ contract StreamManagerTest is Test, Setup {
         );
     }
 
+    function testAfterAgreementTerminatedRejectsNonHost() public {
+        address streamManager = _createStreamManager();
+
+        vm.prank(alice);
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                StreamManager.NotHost.selector,
+                address(sf.host),
+                alice
+            )
+        );
+        StreamManager(streamManager).afterAgreementTerminated(
+            ISuperToken(address(superToken)),
+            address(sf.cfa),
+            bytes32(0),
+            abi.encode(alice, streamManager),
+            "",
+            ""
+        );
+    }
+
     function testAfterAgreementTerminatedSingle() public {
         address streamManager = _createStreamManager();
         CFAv1Forwarder forwarder = sf.cfaV1Forwarder;

@@ -259,6 +259,9 @@ contract StreamManager is SuperAppBase, Initializable {
         bytes calldata, /*_cbdata*/
         bytes calldata _ctx
     ) external override returns (bytes memory _newCtx) {
+        address host = HOST;
+        if (msg.sender != host) revert NotHost(host, msg.sender);
+
         _newCtx = _ctx;
 
         try this.terminationHook(_newCtx) returns (bytes memory _modCtx) {
